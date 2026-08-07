@@ -32,9 +32,9 @@ explore:
 clean:
 	@echo "Cleaning up generated files and virtual environment..."
 	rm -rf .venv
-	rm -rf output
-	rm -f VED/Data/VED_Static_Data_ICE_HEV.csv
-	rm -f VED/Data/VED_Static_Data_PHEV_EV.csv
+	rm -rf data/proc/*
+	rm -f data/raw/VED/Data/VED_Static_Data_ICE_HEV.csv
+	rm -f data/raw/VED/Data/VED_Static_Data_PHEV_EV.csv
 	@echo "Clean complete!"
 
 all: setup convert transform

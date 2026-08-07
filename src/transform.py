@@ -3,9 +3,9 @@ from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, log1p, expr
 
 # Constants for Paths
-DYNAMIC_DATA_PATH = "VED/Data/Extracted/*.csv"
-STATIC_ICE_HEV_PATH = "VED/Data/VED_Static_Data_ICE_HEV.csv"
-STATIC_PHEV_EV_PATH = "VED/Data/VED_Static_Data_PHEV_EV.csv"
+DYNAMIC_DATA_PATH = "data/raw/VED/Data/Extracted/*.csv"
+STATIC_ICE_HEV_PATH = "data/raw/VED/Data/VED_Static_Data_ICE_HEV.csv"
+STATIC_PHEV_EV_PATH = "data/raw/VED/Data/VED_Static_Data_PHEV_EV.csv"
 
 # Constants for Column Renaming Mappings
 RENAME_MAPPING_DYNAMIC = {
@@ -107,14 +107,14 @@ def main():
     df_electric = df_main.filter(col("engine_type").isin("EV", "HEV", "PHEV"))
 
     # 8. Output to CSV
-    os.makedirs("output/Combustion", exist_ok=True)
-    os.makedirs("output/Electric", exist_ok=True)
+    os.makedirs("data/proc/Combustion", exist_ok=True)
+    os.makedirs("data/proc/Electric", exist_ok=True)
     
     print("Writing Combustion Main...")
-    df_combustion.write.mode("overwrite").option("header", "true").csv("output/Combustion")
+    df_combustion.write.mode("overwrite").option("header", "true").csv("data/proc/Combustion")
     
     print("Writing Electric Main...")
-    df_electric.write.mode("overwrite").option("header", "true").csv("output/Electric")
+    df_electric.write.mode("overwrite").option("header", "true").csv("data/proc/Electric")
 
     print("Transformation completed successfully!")
 

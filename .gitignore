@@ -17,3 +17,4 @@ __pycache__/
 # Datasets and Outputs
 Kaggle_VED/
 output/
+data/
