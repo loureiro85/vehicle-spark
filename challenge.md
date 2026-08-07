@@ -125,3 +125,64 @@ To guarantee that the PySpark data transformations perfectly match the expected 
 #### Flexible Testing Modes
 - **Rapid Validation (`make test`)**: Uses lightweight 10-row snapshots generated in the `samples/` folders to quickly verify that the final transformed column schemas perfectly match the Kaggle target schemas.
 - **Rigorous Deep Check (`make test-full`)**: Processes the complete 18+ million row dataframes, standardizes both sides, sorts them, and uses PySpark 3.5's native `assertDataFrameEqual` to verify actual values row-by-row with built-in floating-point tolerance.
+
+### 5. Kubernetes & Spark Operator Deployment
+Successfully transitioned from local PySpark execution to a Kubernetes-native approach using the Spark Operator:
+- Initialized the `spark-operator` Helm chart and customized `values.yaml`.
+- Iteratively debugged controller pod issues, namespace bindings, and ServiceAccount RBAC permissions.
+- Resolved deployment failures by explicitly forcing Helm to install Spark Operator version `2.5.0`.
+- Applied a test `SparkApplication` manifest (`spark-demo.yaml`) to verify the cluster infrastructure.
+
+# TO-DO Zen
+
+Install https://github.com/freelensapp/freelens
+
+# Add the Helm repository
+helm repo add --force-update spark-operator https://kubeflow.github.io/spark-operator
+
+# Install the operator into the spark-operator namespace and wait for deployments to be ready
+helm install spark-operator spark-operator/spark-operator \
+    --namespace spark-operator \
+    --create-namespace \
+    --wait
+
+# Create an example application in the default namespace
+kubectl apply -f https://raw.githubusercontent.com/kubeflow/spark-operator/refs/heads/master/examples/spark-pi.yaml
+
+# Get the status of the application
+kubectl get sparkapp spark-pi
+
+# Delete the application
+kubectl delete sparkapp spark-pi
+
+https://github.com/kubeflow/spark-operator/tree/master/examples
+
+# Next
+- Finish Dockerfile
+- Run Docker build: `docker build -t mysparkdemo:1.1.0 .`
+- Run kind load image: `kind load docker-image <nomedaimagem> --name kind`
+
+
+# Saprk sql
+from pyspark.sql import SparkSession
+
+# 1. Criar a sessao do Spark
+spark = SparkSession.builder \
+    .appName("Exemplo Basico Spark SQL") \
+    .getOrCreate()
+
+# 2. Dados de exemplo (lista de tuplas) e colunas
+dados = [("Ana", 28), ("Bruno", 34), ("Carla", 22)]
+colunas = ["nome", "idade"]
+
+# 3. Criar um DataFrame basico
+df = spark.createDataFrame(dados, colunas)
+
+# 4. Registrar o DataFrame como uma Temporary View
+df.createOrReplaceTempView("pessoas")
+
+# 5. Executar um SELECT usando Spark SQL
+resultado = spark.sql("SELECT nome, idade FROM pessoas WHERE idade > 25")
+
+# 6. Mostrar o resultado na tela
+resultado.show()

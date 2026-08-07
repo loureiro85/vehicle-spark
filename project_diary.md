@@ -27,6 +27,59 @@
 *Update 8: Created a `Makefile` to streamline environment setup, PySpark data transformations, and exploration.*
 *Update 9: Developed a rapid sampling script (`src/generate_samples.py`) to automate creating lightweight 10-row CSV snapshots.*
 *Update 10: Integrated a robust Pytest suite using custom `SparkSession` fixtures and `assertDataFrameEqual` to rigorously verify the pipeline outputs perfectly match the Kaggle baseline.*
+*Update 11: Debugged and successfully deployed the Spark Operator to the local Kubernetes cluster. The verbatim terminal history is recorded below:*
+<details>
+<summary>Terminal History (Spark Operator Setup)</summary>
+
+```bash
+kubectl get sparkapplication -n spark-operator
+kubectl describe spark-pi-python -n spark-operator
+kubectl describe sparkapplication -n spark-operator
+kubectl get sparkapplication -n spark-operator
+kubectl logs spark-operator-controller-b75dc96c6-gcp6g -n spark-operator
+kubectl get sa -n spark-operator
+helm upgrade spark-operator spark-operator/spark-operator \
+    --namespace spark-operator \
+    --create-namespace \
+    --values=values.yaml
+kubectl get sa
+helm uninstall spark-operator \
+  --namespace spark-operator
+kubectl get namespaces
+kubectl delete namespace spark-operator
+helm get values spark-operator \
+  --namespace spark-operator \
+  -a
+helm install spark-operator spark-operator/spark-operator \
+    --namespace spark-operator \
+    --create-namespace \
+    --values=values.yaml
+kubectl describe spark-operator-controller-56648fc74b-vnknn
+kubectl describe spark-operator-controller-56648fc74b-vnknn -n spark-operator
+kubectl describe pod spark-operator-controller-56648fc74b-vnknn -n spark-operator
+kubectl delete pod --all -n spark-operator
+helm uninstall spark-operator \
+  --namespace spark-operator
+helm install spark-operator spark-operator/spark-operator \
+  --namespace spark-operator \
+  --create-namespace \
+  --version 2.5.0
+kubectl get sa -n spark-operator
+kubectl get sa
+helm upgrade spark-operator spark-operator/spark-operator \
+  --namespace spark-operator \
+  --create-namespace \
+  --version 2.5.0 \
+  --set serviceAccount.create=true \
+  --set serviceAccount.name=spark-operator \
+  --set spark.jobNamespaces="{spark-operator}" \
+  --set sparkJobNamespace=spark-operator
+kubectl get sa -n spark-operator
+kubectl get pods -n spark-operator -w
+kubectl apply -f spark-demo.yaml -n spark-operator
+```
+</details>
+
 ## Architecture & Technology Stack
 
 To run PySpark on a cloud-like distributed environment locally, we use these tools in a stack:

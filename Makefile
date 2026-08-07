@@ -49,4 +49,8 @@ clean:
 	rm -f data/raw/Git_VED/Data/VED_Static_Data_PHEV_EV.csv
 	@echo "Clean complete!"
 
+cluster-stop:
+	@echo "Stopping all active Docker containers (including the Kind cluster)..."
+	docker ps -q | xargs -r docker stop
+
 all: setup convert transform
