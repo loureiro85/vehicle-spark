@@ -1,0 +1,34 @@
+# PySpark Challenge - Project Diary
+
+## 2026-08-07: Environment Setup
+
+**Goal:** Setup the local environment for the PySpark Challenge.
+
+**Actions Taken:**
+- Reviewed the `challenge.md` requirements.
+- Decided to use Docker Desktop, Helm, Kubectl, and Kind for the local cluster environment.
+- Postponed the Kaggle dataset download to focus on software installation first.
+- Attempted to install all software via Homebrew. 
+- **Note:** Docker Desktop installation via Homebrew Cask requires an administrator password, which caused the automated process to fail. We pivoted to installing Helm, Kubectl, and Kind first, leaving Docker Desktop for manual installation by the user.
+
+**Next Steps:**
+- Complete the installation of Helm, Kubectl, and Kind.
+- Have the user manually install Docker Desktop.
+- Verify all software installations.
+- Proceed to dataset downloading.
+
+*Update: User installed Docker Desktop. Verified Docker, Helm, Kubectl, and Kind versions successfully.*
+*Update 2: Formatted challenge.md and successfully cloned the VED dataset GitHub repository.*
+
+
+## Architecture & Technology Stack
+
+To run PySpark on a cloud-like distributed environment locally, we use these tools in a stack:
+
+1. **Docker**: This is the foundation. Docker allows us to run isolated applications in "containers". Every node in our local cluster will be running as a Docker container.
+2. **Kind (Kubernetes IN Docker)**: While Kubernetes normally runs on bare-metal servers or cloud virtual machines, `kind` cleverly uses Docker containers to simulate Kubernetes "nodes". It allows us to spin up a fully functioning Kubernetes cluster entirely on your local machine using Docker.
+3. **Kubectl (Kubernetes Command-Line Tool)**: Once `kind` has created the Kubernetes cluster, we need a way to talk to it. `kubectl` is the CLI tool used to send commands to the Kubernetes API to inspect, manage, and deploy resources (like our Spark cluster) onto it.
+4. **Helm**: This is the package manager for Kubernetes (think of it as Homebrew, but for Kubernetes). Setting up a complex distributed application like PySpark manually on Kubernetes requires writing dozens of complex YAML files. Helm simplifies this by letting us install pre-configured "charts" (templates) that deploy the entire PySpark application and all its dependencies with a single command. 
+
+**In short:**
+**Docker** provides the runtime → **Kind** builds a local Kubernetes cluster on top of Docker → **Kubectl** lets us communicate with that cluster → **Helm** lets us easily install PySpark into the cluster.
