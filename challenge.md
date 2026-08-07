@@ -31,3 +31,86 @@ This is by far the most robust and real-world option, widely used in engineering
 - **Where to Access**:
   - **Original Repository (GitHub)**: The official project repository contains the original files, including dynamic data (driving time series) and static data (detailed vehicle parameters). Access it here: [gsoh/VED](https://github.com/gsoh/VED).
   - **Structured Version (Kaggle)**: A structured and segmented version separating ICE and EV telemetry. Features ~18.2 million rows of real driving data. Direct link: [Vehicle Energy & Telemetry Dataset](https://www.kaggle.com/datasets/yashseth25/ved-segregated).
+
+### 3. Data Overview
+
+#### Source Data Schemas
+The pipeline ingests data from three different raw sources with varying structures:
+
+**1. Dynamic Driving Data (Telemetry)**
+```text
+root
+ |-- DayNum: double
+ |-- VehId: integer
+ |-- Trip: integer
+ |-- Timestamp(ms): integer
+ |-- Latitude[deg]: double
+ |-- Longitude[deg]: double
+ |-- Vehicle Speed[km/h]: double
+ |-- MAF[g/sec]: double
+ |-- Engine RPM[RPM]: double
+ |-- Absolute Load[%]: double
+ |-- OAT[DegC]: double
+ |-- Fuel Rate[L/hr]: double
+ |-- Air Conditioning Power[kW]: double
+ |-- Air Conditioning Power[Watts]: double
+ |-- Heater Power[Watts]: double
+ |-- HV Battery Current[A]: double
+ |-- HV Battery SOC[%]: double
+ |-- HV Battery Voltage[V]: double
+ |-- Short Term Fuel Trim Bank 1[%]: double
+ |-- Short Term Fuel Trim Bank 2[%]: double
+ |-- Long Term Fuel Trim Bank 1[%]: double
+ |-- Long Term Fuel Trim Bank 2[%]: double
+```
+
+**2. Static Data (Gas/Hybrid Cars)**
+```text
+root
+ |-- VehId: integer
+ |-- Vehicle Type: string
+ |-- Vehicle Class: string
+ |-- Engine Configuration & Displacement: string
+ |-- Transmission: string
+ |-- Drive Wheels: string
+ |-- Generalized_Weight: string
+```
+
+**3. Static Data (Plug-in/Electric Cars)**
+```text
+root
+ |-- VehId: integer
+ |-- EngineType: string
+ |-- Vehicle Class: string
+ |-- Engine Configuration & Displacement: string
+ |-- Transmission: string
+ |-- Drive Wheels: string
+ |-- Generalized_Weight: integer
+```
+
+#### Target Dataset Schema
+Using PySpark to explore and combine these raw files, the processed tables feature a standardized schema combining both dynamic driving time-series and static vehicle specifications.
+
+**Master Output Schema:**
+```text
+root
+ |-- VehId: integer
+ |-- Trip: integer
+ |-- Timestampms: integer
+ |-- Latitude_deg: double
+ |-- Longitude_deg: double
+ |-- Vehicle_Speed_km_per_h: double
+ |-- MAF_g_per_sec: double
+ |-- Engine_RPM_RPM: double
+ |-- Absolute_Load_pct: double
+ |-- OAT_DegC: double
+ |-- Short_Term_Fuel_Trim_Bank_1_pct: double
+ |-- Short_Term_Fuel_Trim_Bank_2_pct: double
+ |-- Long_Term_Fuel_Trim_Bank_1_pct: double
+ |-- Long_Term_Fuel_Trim_Bank_2_pct: double
+ |-- Datetime: timestamp
+ |-- EngineType: string
+ |-- Generalized_Weight: double
+ |-- log_MAF: double
+```
+*(Note: Our pipeline standardizes these column names into `snake_case` format for Python compatibility).*

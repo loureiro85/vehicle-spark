@@ -19,6 +19,9 @@
 
 *Update: User installed Docker Desktop. Verified Docker, Helm, Kubectl, and Kind versions successfully.*
 *Update 2: Formatted challenge.md and successfully cloned the VED dataset GitHub repository.*
+*Update 3: Initialized a local Git repository, created a .gitignore for the datasets, and pushed the code to GitHub (loureiro85/vehicle-spark).*
+*Update 4: Extracted the Kaggle VED dataset from Downloads into the local Kaggle_VED/ directory.*
+*Update 5: Converted static Excel files to CSV for initial data exploration. Our specific goal is to explore the dataset similarly to a `pandas.describe()` function to understand the statistical distributions.*
 
 
 ## Architecture & Technology Stack

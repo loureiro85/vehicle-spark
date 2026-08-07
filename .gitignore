@@ -9,3 +9,11 @@ VED/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Virtual Environment
+.venv/
+__pycache__/
+
+# Datasets and Outputs
+Kaggle_VED/
+output/
