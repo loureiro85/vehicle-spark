@@ -3,9 +3,9 @@ from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, log1p, expr
 
 # Constants for Paths
-DYNAMIC_DATA_PATH = "data/raw/VED/Data/Extracted/*.csv"
-STATIC_ICE_HEV_PATH = "data/raw/VED/Data/VED_Static_Data_ICE_HEV.csv"
-STATIC_PHEV_EV_PATH = "data/raw/VED/Data/VED_Static_Data_PHEV_EV.csv"
+DYNAMIC_DATA_PATH = "data/proc/Extracted/*.csv"
+STATIC_ICE_HEV_PATH = "data/raw/Git_VED/Data/VED_Static_Data_ICE_HEV.csv"
+STATIC_PHEV_EV_PATH = "data/raw/Git_VED/Data/VED_Static_Data_PHEV_EV.csv"
 
 # Constants for Column Renaming Mappings
 RENAME_MAPPING_DYNAMIC = {

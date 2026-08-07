@@ -2,7 +2,7 @@ import pandas as pd
 import os
 
 # Define paths
-data_dir = "data/raw/VED/Data"
+data_dir = "data/raw/Git_VED/Data"
 ice_hev_excel = os.path.join(data_dir, "VED_Static_Data_ICE&HEV.xlsx")
 phev_ev_excel = os.path.join(data_dir, "VED_Static_Data_PHEV&EV.xlsx")
 

@@ -29,12 +29,24 @@ explore:
 	@echo "Exploring $(FILE)..."
 	$(PYTHON) src/explore.py $(FILE)
 
+samples:
+	@echo "Generating 10-row samples for all data folders..."
+	$(PYTHON) src/generate_samples.py data/raw/Git_VED/Data data/proc/Extracted data/raw/Kaggle_VED data/proc/Combustion data/proc/Electric
+
+test:
+	@echo "Running rapid schema and data type validation on samples..."
+	$(PYTHON) -m pytest tests/ -v
+
+test-full:
+	@echo "Running rigorous row-by-row deep check on full datasets..."
+	$(PYTHON) -m pytest tests/ -v --full-data
+
 clean:
 	@echo "Cleaning up generated files and virtual environment..."
 	rm -rf .venv
-	rm -rf data/proc/*
-	rm -f data/raw/VED/Data/VED_Static_Data_ICE_HEV.csv
-	rm -f data/raw/VED/Data/VED_Static_Data_PHEV_EV.csv
+	rm -rf data/proc/Combustion data/proc/Electric
+	rm -f data/raw/Git_VED/Data/VED_Static_Data_ICE_HEV.csv
+	rm -f data/raw/Git_VED/Data/VED_Static_Data_PHEV_EV.csv
 	@echo "Clean complete!"
 
 all: setup convert transform

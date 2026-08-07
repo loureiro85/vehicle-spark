@@ -114,3 +114,14 @@ root
  |-- log_MAF: double
 ```
 *(Note: Our pipeline standardizes these column names into `snake_case` format for Python compatibility).*
+
+### 4. Testing Framework
+To guarantee that the PySpark data transformations perfectly match the expected output format defined by the original Kaggle datasets, a robust testing framework using `pytest` is implemented.
+
+#### Architecture
+- **`conftest.py`**: Acts as the central nervous system, provisioning a single, shared PySpark `SparkSession` for all tests to reduce overhead. It also registers a custom `--full-data` flag.
+- **`test_pipeline.py`**: Dynamically maps `PascalCase` column names from the Kaggle baseline CSVs into `snake_case` format before running schema and data comparisons.
+
+#### Flexible Testing Modes
+- **Rapid Validation (`make test`)**: Uses lightweight 10-row snapshots generated in the `samples/` folders to quickly verify that the final transformed column schemas perfectly match the Kaggle target schemas.
+- **Rigorous Deep Check (`make test-full`)**: Processes the complete 18+ million row dataframes, standardizes both sides, sorts them, and uses PySpark 3.5's native `assertDataFrameEqual` to verify actual values row-by-row with built-in floating-point tolerance.

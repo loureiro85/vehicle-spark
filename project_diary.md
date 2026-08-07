@@ -22,8 +22,11 @@
 *Update 3: Initialized a local Git repository, created a .gitignore for the datasets, and pushed the code to GitHub (loureiro85/vehicle-spark).*
 *Update 4: Extracted the Kaggle VED dataset from Downloads into the local Kaggle_VED/ directory.*
 *Update 5: Converted static Excel files to CSV for initial data exploration. Our specific goal is to explore the dataset similarly to a `pandas.describe()` function to understand the statistical distributions.*
-
-
+*Update 6: Built the PySpark transformation pipeline (`src/transform.py`) to process raw Git telemetry data, engineer features, and segregate the final output into Combustion and Electric datasets.*
+*Update 7: Standardized the repository structure by moving all datasets into a centralized, git-ignored `data/raw/` and `data/proc/` structure.*
+*Update 8: Created a `Makefile` to streamline environment setup, PySpark data transformations, and exploration.*
+*Update 9: Developed a rapid sampling script (`src/generate_samples.py`) to automate creating lightweight 10-row CSV snapshots.*
+*Update 10: Integrated a robust Pytest suite using custom `SparkSession` fixtures and `assertDataFrameEqual` to rigorously verify the pipeline outputs perfectly match the Kaggle baseline.*
 ## Architecture & Technology Stack
 
 To run PySpark on a cloud-like distributed environment locally, we use these tools in a stack:
